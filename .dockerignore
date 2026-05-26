@@ -1,0 +1,4 @@
+dataset/
+.git
+venv/
+__pycache__/

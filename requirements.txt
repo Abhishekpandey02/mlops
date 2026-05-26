@@ -1,0 +1,10 @@
+flask
+pandas
+numpy
+scikit-learn
+<<<<<<< HEAD
+pickle-mixin
+=======
+pickle-mixin
+pymongo
+>>>>>>> a7aa8e5f38626d34404fb7dfa0a3db3eb72760de
