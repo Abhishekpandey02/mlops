@@ -1,15 +1,6 @@
 from flask import Flask, render_template, request
 import numpy as np
 import pickle
-<<<<<<< HEAD
-
-app = Flask(__name__)
-
-# Load trained model
-model = pickle.load(open("models/fraud_model.pkl", "rb"))
-
-# Load label encoder
-=======
 from pymongo import MongoClient
 from datetime import datetime
 
@@ -25,7 +16,6 @@ collection = db["predictions"]
 # Load Model
 model = pickle.load(open("models/fraud_model.pkl", "rb"))
 
->>>>>>> a7aa8e5f38626d34404fb7dfa0a3db3eb72760de
 encoder = pickle.load(open("models/label_encoder.pkl", "rb"))
 
 @app.route("/")
@@ -54,10 +44,6 @@ def predict():
     # Encode type
     type_encoded = encoder.transform([transaction_type])[0]
 
-<<<<<<< HEAD
-    # Prepare features
-=======
->>>>>>> a7aa8e5f38626d34404fb7dfa0a3db3eb72760de
     features = np.array([[
         step,
         type_encoded,
@@ -69,10 +55,6 @@ def predict():
         isFlaggedFraud
     ]])
 
-<<<<<<< HEAD
-    # Prediction
-=======
->>>>>>> a7aa8e5f38626d34404fb7dfa0a3db3eb72760de
     prediction = model.predict(features)
 
     if prediction[0] == 1:
@@ -80,8 +62,6 @@ def predict():
     else:
         result = "Safe Transaction"
 
-<<<<<<< HEAD
-=======
     # Store in MongoDB
     data = {
 
@@ -109,15 +89,10 @@ def predict():
 
     collection.insert_one(data)
 
->>>>>>> a7aa8e5f38626d34404fb7dfa0a3db3eb72760de
     return render_template(
         "index.html",
         prediction_text=result
     )
 
 if __name__ == "__main__":
-<<<<<<< HEAD
-    app.run(debug=True, port=4040)
-=======
-    app.run(host="0.0.0.0", debug=True, port=5000)
->>>>>>> a7aa8e5f38626d34404fb7dfa0a3db3eb72760de
+    app.run(host="0.0.0.0", debug=True)
